@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | Image Captioning and Segmentation</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="auth.js"></script>
+  <script>
+    if (!getCurrentSession()) {
+      window.location.href = "login.html";
+    }
+  </script>
+</head>
+<body>
+  <main class="home-page">
+    <header class="home-header">
+      <div>
+        <p class="eyebrow home-eyebrow">AI Vision Workspace</p>
+        <h1>Image Captioning and Segmentation</h1>
+      </div>
+
+      <nav class="home-nav" aria-label="Main navigation">
+        <a href="home.html">Home</a>
+        <a href="http://localhost:8501">AI App</a>
+        <a href="logout.html">Logout</a>
+      </nav>
+    </header>
+
+    <section class="workspace-panel">
+      <div class="upload-area">
+        <div class="upload-icon" aria-hidden="true">+</div>
+        <h2>Select Image</h2>
+        <p>Choose an image here to preview it, then open the AI app to generate the real caption, segmentation overlay, detections, and report.</p>
+
+        <label class="file-button" for="imageUpload">Choose Image</label>
+        <input type="file" id="imageUpload" name="image" accept="image/*">
+
+        <div class="selected-file" id="selectedFile">No file selected</div>
+
+        <a class="app-launch-button" href="http://localhost:8501">Open AI App</a>
+        <p class="run-note">Run command: py -3.11 -m streamlit run app\streamlit_app.py</p>
+      </div>
+
+      <div class="result-area">
+        <h2>Analysis Overview</h2>
+        <div class="stats-grid">
+          <article>
+            <span id="uploadedCount">0</span>
+            <p>Images Uploaded</p>
+          </article>
+          <article>
+            <span id="captionCount">0</span>
+            <p>Captions Generated</p>
+          </article>
+          <article>
+            <span id="segmentCount">0</span>
+            <p>Segmented Outputs</p>
+          </article>
+        </div>
+
+        <div class="preview-box" id="previewBox">
+          <p>No image selected yet.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-row" aria-label="Project features">
+      <article>
+        <h3>Caption Generation</h3>
+        <p id="captionStatus">After selecting an image, open the AI app and click Run Analysis to create the caption.</p>
+      </article>
+      <article>
+        <h3>Image Segmentation</h3>
+        <p id="segmentationStatus">The AI app creates a segmentation overlay and shows the dominant object class.</p>
+      </article>
+      <article>
+        <h3>Result Management</h3>
+        <p id="resultStatus">Download the segmentation image, detection image, and text report from the AI app.</p>
+      </article>
+    </section>
+  </main>
+  <script src="home.js"></script>
+</body>
+</html>

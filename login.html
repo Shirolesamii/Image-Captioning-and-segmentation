@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Image Captioning and Segmentation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="login-page">
+    <section class="brand-panel" aria-label="Project introduction">
+      <div class="brand-content">
+        <p class="eyebrow">AI Vision Workspace</p>
+        <h1>Image Captioning and Segmentation</h1>
+        <p class="brand-copy">
+          Sign in to upload images, generate descriptive captions, and review segmentation results in one focused workspace.
+        </p>
+      </div>
+    </section>
+
+    <section class="form-panel" aria-label="Login form">
+      <form class="login-card" id="loginForm">
+        <div class="form-heading">
+          <h2>Welcome Back</h2>
+          <p>Enter your account details to continue.</p>
+        </div>
+
+        <p class="form-message" id="loginMessage" aria-live="polite"></p>
+
+        <label for="email">Email Address</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="name@example.com"
+          autocomplete="email"
+          required
+        >
+
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder="Enter your password"
+          autocomplete="current-password"
+          required
+        >
+
+        <div class="form-options">
+          <label class="remember">
+            <input type="checkbox" name="remember">
+            <span>Remember me</span>
+          </label>
+          <a href="forgot-password.html">Forgot password?</a>
+        </div>
+
+        <button type="submit">Login</button>
+
+        <p class="signup-text">
+          New user?
+          <a href="signup.html">Create an account</a>
+        </p>
+      </form>
+    </section>
+  </main>
+
+  <script src="auth.js"></script>
+  <script>
+    const loginForm = document.getElementById("loginForm");
+    const loginMessage = document.getElementById("loginMessage");
+    const queryParams = new URLSearchParams(window.location.search);
+
+    if (queryParams.get("reset") === "success") {
+      loginMessage.textContent = "Password reset successfully. Please login with your new password.";
+      loginMessage.className = "form-message success";
+    }
+
+    if (queryParams.get("signup") === "success") {
+      loginMessage.textContent = "Account created successfully. Please login.";
+      loginMessage.className = "form-message success";
+    }
+
+    loginForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+      const result = loginUser(email, password);
+
+      if (!result.ok) {
+        loginMessage.textContent = result.message;
+        loginMessage.className = "form-message error";
+        return;
+      }
+
+      window.location.href = "home.html";
+    });
+  </script>
+</body>
+</html>

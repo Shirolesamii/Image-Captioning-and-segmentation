@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account | Image Captioning and Segmentation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="login-page">
+    <section class="brand-panel" aria-label="Project introduction">
+      <div class="brand-content">
+        <p class="eyebrow">AI Vision Workspace</p>
+        <h1>Create Your Account</h1>
+        <p class="brand-copy">
+          Register to access the image captioning, segmentation, detection, and report tools.
+        </p>
+      </div>
+    </section>
+
+    <section class="form-panel" aria-label="Signup form">
+      <form class="login-card" id="signupForm">
+        <div class="form-heading">
+          <h2>Sign Up</h2>
+          <p>Enter your details to create an account.</p>
+        </div>
+
+        <p class="form-message" id="signupMessage" aria-live="polite"></p>
+
+        <label for="fullName">Full Name</label>
+        <input
+          type="text"
+          id="fullName"
+          name="full_name"
+          placeholder="Enter your full name"
+          autocomplete="name"
+          required
+        >
+
+        <label for="signupEmail">Email Address</label>
+        <input
+          type="email"
+          id="signupEmail"
+          name="email"
+          placeholder="name@example.com"
+          autocomplete="email"
+          required
+        >
+
+        <label for="signupPassword">Password</label>
+        <input
+          type="password"
+          id="signupPassword"
+          name="password"
+          placeholder="Create a password"
+          autocomplete="new-password"
+          required
+        >
+
+        <label for="confirmPassword">Confirm Password</label>
+        <input
+          type="password"
+          id="confirmPassword"
+          name="confirm_password"
+          placeholder="Confirm your password"
+          autocomplete="new-password"
+          required
+        >
+
+        <button type="submit">Create Account</button>
+
+        <p class="signup-text">
+          Already have an account?
+          <a href="login.html">Login</a>
+        </p>
+      </form>
+    </section>
+  </main>
+
+  <script src="auth.js"></script>
+  <script>
+    const signupForm = document.getElementById("signupForm");
+    const signupMessage = document.getElementById("signupMessage");
+
+    signupForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const fullName = document.getElementById("fullName").value;
+      const email = document.getElementById("signupEmail").value;
+      const password = document.getElementById("signupPassword").value;
+      const confirmPassword = document.getElementById("confirmPassword").value;
+
+      if (password.length < 6) {
+        signupMessage.textContent = "Password must be at least 6 characters long.";
+        signupMessage.className = "form-message error";
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        signupMessage.textContent = "Passwords do not match.";
+        signupMessage.className = "form-message error";
+        return;
+      }
+
+      const result = createUser(fullName, email, password);
+
+      if (!result.ok) {
+        signupMessage.textContent = result.message;
+        signupMessage.className = "form-message error";
+        return;
+      }
+
+      signupMessage.textContent = "Account created successfully. Redirecting to login...";
+      signupMessage.className = "form-message success";
+
+      setTimeout(() => {
+        window.location.href = "login.html?signup=success";
+      }, 900);
+    });
+  </script>
+</body>
+</html>
